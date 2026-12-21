@@ -87,7 +87,7 @@ static lv_obj_t* make_slider_row(lv_obj_t* parent, const char* name,
                                   lv_event_cb_t cb)
 {
     lv_obj_t* row = lv_obj_create(parent);
-    lv_obj_set_size(row, CP_S(lv_pct(100)), CP_S(28));
+    lv_obj_set_size(row, lv_pct(100), CP_S(28));
     lv_obj_set_style_bg_opa(row, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(row, 0, 0);
     lv_obj_set_style_pad_all(row, 0, 0);
@@ -220,7 +220,7 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 {
     thisApp = a;
     lv_obj_t* cont = lv_obj_create(parent);
-    lv_obj_set_size(cont, CP_S(lv_pct(100)), CP_S(lv_pct(100)));
+    lv_obj_set_size(cont, lv_pct(100), lv_pct(100));
     lv_obj_set_style_bg_color(cont, lv_color_black(), 0);
     lv_obj_set_style_bg_opa(cont, LV_OPA_COVER, 0);
     lv_obj_set_style_pad_all(cont, CP_S(4), 0);
@@ -234,7 +234,7 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 
     /* ── Title bar with close button ─────────────────────────── */
     lv_obj_t* titleBar = lv_obj_create(cont);
-    lv_obj_set_size(titleBar, CP_S(lv_pct(100)), CP_S(24));
+    lv_obj_set_size(titleBar, lv_pct(100), CP_S(24));
     lv_obj_set_style_bg_opa(titleBar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(titleBar, 0, 0);
     lv_obj_set_style_pad_all(titleBar, 0, 0);
@@ -262,7 +262,7 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 
     /* ── Preset dropdown ─────────────────────────────────────── */
     lv_obj_t* presetRow = lv_obj_create(cont);
-    lv_obj_set_size(presetRow, CP_S(lv_pct(100)), CP_S(28));
+    lv_obj_set_size(presetRow, lv_pct(100), CP_S(28));
     lv_obj_set_style_bg_opa(presetRow, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(presetRow, 0, 0);
     lv_obj_set_style_pad_all(presetRow, 0, 0);
@@ -303,7 +303,7 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 
     /* ── Octave row ──────────────────────────────────────────── */
     lv_obj_t* octRow = lv_obj_create(cont);
-    lv_obj_set_size(octRow, CP_S(lv_pct(100)), CP_S(26));
+    lv_obj_set_size(octRow, lv_pct(100), CP_S(26));
     lv_obj_set_style_bg_opa(octRow, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(octRow, 0, 0);
     lv_obj_set_style_pad_all(octRow, 0, 0);
