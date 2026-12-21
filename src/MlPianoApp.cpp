@@ -10,6 +10,7 @@
  */
 
 #include "MlPianoApp.hpp"
+#include "crosspad-gui/design/cp_scale.h"
 #include "PianoPadLogic.hpp"
 #include "synth/MlPianoSynth.hpp"
 #include "pc_stubs/PcApp.hpp"
@@ -86,7 +87,7 @@ static lv_obj_t* make_slider_row(lv_obj_t* parent, const char* name,
                                   lv_event_cb_t cb)
 {
     lv_obj_t* row = lv_obj_create(parent);
-    lv_obj_set_size(row, lv_pct(100), 28);
+    lv_obj_set_size(row, CP_S(lv_pct(100)), CP_S(28));
     lv_obj_set_style_bg_opa(row, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(row, 0, 0);
     lv_obj_set_style_pad_all(row, 0, 0);
@@ -96,18 +97,18 @@ static lv_obj_t* make_slider_row(lv_obj_t* parent, const char* name,
     lv_label_set_text(lbl, name);
     lv_obj_set_style_text_color(lbl, lv_color_hex(0x999999), 0);
     lv_obj_set_style_text_font(lbl, &lv_font_montserrat_10, 0);
-    lv_obj_align(lbl, LV_ALIGN_LEFT_MID, 2, 0);
-    lv_obj_set_width(lbl, 52);
+    lv_obj_align(lbl, LV_ALIGN_LEFT_MID, CP_S(2), 0);
+    lv_obj_set_width(lbl, CP_S(52));
 
     lv_obj_t* slider = lv_slider_create(row);
-    lv_obj_set_size(slider, 200, 12);
-    lv_obj_align(slider, LV_ALIGN_LEFT_MID, 56, 0);
+    lv_obj_set_size(slider, CP_S(200), CP_S(12));
+    lv_obj_align(slider, LV_ALIGN_LEFT_MID, CP_S(56), 0);
     lv_slider_set_range(slider, min, max);
     lv_slider_set_value(slider, init, LV_ANIM_OFF);
     lv_obj_set_style_bg_color(slider, lv_color_hex(0x222244), 0);
     lv_obj_set_style_bg_color(slider, lv_color_hex(0x6644AA), LV_PART_INDICATOR);
     lv_obj_set_style_bg_color(slider, lv_color_hex(0x9966FF), LV_PART_KNOB);
-    lv_obj_set_style_pad_all(slider, 3, LV_PART_KNOB);
+    lv_obj_set_style_pad_all(slider, CP_S(3), LV_PART_KNOB);
     lv_obj_add_event_cb(slider, cb, LV_EVENT_VALUE_CHANGED, nullptr);
 
     // Value label
@@ -115,7 +116,7 @@ static lv_obj_t* make_slider_row(lv_obj_t* parent, const char* name,
     lv_label_set_text_fmt(valLbl, "%d", init);
     lv_obj_set_style_text_color(valLbl, lv_color_hex(0xCCCCCC), 0);
     lv_obj_set_style_text_font(valLbl, &lv_font_montserrat_10, 0);
-    lv_obj_align(valLbl, LV_ALIGN_RIGHT_MID, -2, 0);
+    lv_obj_align(valLbl, LV_ALIGN_RIGHT_MID, CP_S(-2), 0);
     // Store value label pointer in slider user data
     lv_obj_set_user_data(slider, valLbl);
 
@@ -219,12 +220,12 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 {
     thisApp = a;
     lv_obj_t* cont = lv_obj_create(parent);
-    lv_obj_set_size(cont, lv_pct(100), lv_pct(100));
+    lv_obj_set_size(cont, CP_S(lv_pct(100)), CP_S(lv_pct(100)));
     lv_obj_set_style_bg_color(cont, lv_color_black(), 0);
     lv_obj_set_style_bg_opa(cont, LV_OPA_COVER, 0);
-    lv_obj_set_style_pad_all(cont, 4, 0);
+    lv_obj_set_style_pad_all(cont, CP_S(4), 0);
     lv_obj_set_flex_flow(cont, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_style_pad_row(cont, 2, 0);
+    lv_obj_set_style_pad_row(cont, CP_S(2), 0);
     /* The rows take 240 px and the app area under the 40 px top bar is 200:
      * the column scrolls, so Feedback and the octave keys stay reachable
      * (the encoder's focus scrolls them into view). */
@@ -233,7 +234,7 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 
     /* ── Title bar with close button ─────────────────────────── */
     lv_obj_t* titleBar = lv_obj_create(cont);
-    lv_obj_set_size(titleBar, lv_pct(100), 24);
+    lv_obj_set_size(titleBar, CP_S(lv_pct(100)), CP_S(24));
     lv_obj_set_style_bg_opa(titleBar, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(titleBar, 0, 0);
     lv_obj_set_style_pad_all(titleBar, 0, 0);
@@ -243,15 +244,15 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
     lv_label_set_text(titleLabel, "ML Piano");
     lv_obj_set_style_text_color(titleLabel, lv_color_white(), 0);
     lv_obj_set_style_text_font(titleLabel, &lv_font_montserrat_14, 0);
-    lv_obj_align(titleLabel, LV_ALIGN_LEFT_MID, 4, 0);
+    lv_obj_align(titleLabel, LV_ALIGN_LEFT_MID, CP_S(4), 0);
 
     // Close (X) button
     lv_obj_t* closeBtn = lv_button_create(titleBar);
-    lv_obj_set_size(closeBtn, 28, 20);
-    lv_obj_align(closeBtn, LV_ALIGN_RIGHT_MID, -2, 0);
+    lv_obj_set_size(closeBtn, CP_S(28), CP_S(20));
+    lv_obj_align(closeBtn, LV_ALIGN_RIGHT_MID, CP_S(-2), 0);
     lv_obj_set_style_bg_color(closeBtn, lv_color_hex(0x662222), 0);
     lv_obj_set_style_bg_color(closeBtn, lv_color_hex(0xAA3333), LV_STATE_PRESSED);
-    lv_obj_set_style_radius(closeBtn, 4, 0);
+    lv_obj_set_style_radius(closeBtn, CP_S(4), 0);
     lv_obj_set_style_shadow_width(closeBtn, 0, 0);
     lv_obj_t* closeLbl = lv_label_create(closeBtn);
     lv_label_set_text(closeLbl, "X");
@@ -261,7 +262,7 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 
     /* ── Preset dropdown ─────────────────────────────────────── */
     lv_obj_t* presetRow = lv_obj_create(cont);
-    lv_obj_set_size(presetRow, lv_pct(100), 28);
+    lv_obj_set_size(presetRow, CP_S(lv_pct(100)), CP_S(28));
     lv_obj_set_style_bg_opa(presetRow, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(presetRow, 0, 0);
     lv_obj_set_style_pad_all(presetRow, 0, 0);
@@ -271,7 +272,7 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
     lv_label_set_text(presetLbl, "Preset");
     lv_obj_set_style_text_color(presetLbl, lv_color_hex(0x999999), 0);
     lv_obj_set_style_text_font(presetLbl, &lv_font_montserrat_10, 0);
-    lv_obj_align(presetLbl, LV_ALIGN_LEFT_MID, 2, 0);
+    lv_obj_align(presetLbl, LV_ALIGN_LEFT_MID, CP_S(2), 0);
 
     s_presetDropdown = lv_dropdown_create(presetRow);
     static char presetOptions[512];
@@ -281,8 +282,8 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
         strcat(presetOptions, PRESET_NAMES[i]);
     }
     lv_dropdown_set_options(s_presetDropdown, presetOptions);
-    lv_obj_set_size(s_presetDropdown, 200, 24);
-    lv_obj_align(s_presetDropdown, LV_ALIGN_LEFT_MID, 56, 0);
+    lv_obj_set_size(s_presetDropdown, CP_S(200), CP_S(24));
+    lv_obj_align(s_presetDropdown, LV_ALIGN_LEFT_MID, CP_S(56), 0);
     lv_obj_set_style_text_font(s_presetDropdown, &lv_font_montserrat_10, 0);
     lv_obj_set_style_bg_color(s_presetDropdown, lv_color_hex(0x222244), 0);
     lv_obj_set_style_text_color(s_presetDropdown, lv_color_white(), 0);
@@ -302,17 +303,17 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
 
     /* ── Octave row ──────────────────────────────────────────── */
     lv_obj_t* octRow = lv_obj_create(cont);
-    lv_obj_set_size(octRow, lv_pct(100), 26);
+    lv_obj_set_size(octRow, CP_S(lv_pct(100)), CP_S(26));
     lv_obj_set_style_bg_opa(octRow, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(octRow, 0, 0);
     lv_obj_set_style_pad_all(octRow, 0, 0);
     lv_obj_remove_flag(octRow, LV_OBJ_FLAG_SCROLLABLE);
 
     lv_obj_t* btnDown = lv_button_create(octRow);
-    lv_obj_set_size(btnDown, 44, 22);
-    lv_obj_align(btnDown, LV_ALIGN_LEFT_MID, 2, 0);
+    lv_obj_set_size(btnDown, CP_S(44), CP_S(22));
+    lv_obj_align(btnDown, LV_ALIGN_LEFT_MID, CP_S(2), 0);
     lv_obj_set_style_bg_color(btnDown, lv_color_hex(0x333355), 0);
-    lv_obj_set_style_radius(btnDown, 4, 0);
+    lv_obj_set_style_radius(btnDown, CP_S(4), 0);
     lv_obj_set_style_shadow_width(btnDown, 0, 0);
     lv_obj_t* lblDown = lv_label_create(btnDown);
     lv_label_set_text(lblDown, LV_SYMBOL_LEFT);
@@ -326,10 +327,10 @@ lv_obj_t* MlPiano_create(lv_obj_t* parent, App* a)
     lv_obj_align(s_octaveLabel, LV_ALIGN_CENTER, 0, 0);
 
     lv_obj_t* btnUp = lv_button_create(octRow);
-    lv_obj_set_size(btnUp, 44, 22);
-    lv_obj_align(btnUp, LV_ALIGN_RIGHT_MID, -2, 0);
+    lv_obj_set_size(btnUp, CP_S(44), CP_S(22));
+    lv_obj_align(btnUp, LV_ALIGN_RIGHT_MID, CP_S(-2), 0);
     lv_obj_set_style_bg_color(btnUp, lv_color_hex(0x333355), 0);
-    lv_obj_set_style_radius(btnUp, 4, 0);
+    lv_obj_set_style_radius(btnUp, CP_S(4), 0);
     lv_obj_set_style_shadow_width(btnUp, 0, 0);
     lv_obj_t* lblUp = lv_label_create(btnUp);
     lv_label_set_text(lblUp, LV_SYMBOL_RIGHT);
